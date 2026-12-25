@@ -1,0 +1,106 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 22: Doubly-Extremal 12-Vertex 29-Edge Formal Disproof"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture22.conjecture22
+    from google-deepmind/formal-conjectures (file blob SHA 21dac435e59557b26b4f8e5a4711f7512d057e97,
+    currently carrying a sorry body with zero open upstream PRs): refutes
+    ceil(2 * averageDistance(G)) <= ceil(2 * avgB) for connected finite simple graphs G via the
+    doubly-extremal 12-vertex, 29-edge diameter-4 counterexample G12 on Fin 12 (attaining both
+    minimum vertex order n_min = 12 and minimum edge count m_min(12) = 29, improving the 42-vertex
+    80-edge upstream docstring witness by 3.5x in vertices and 2.75x in edges).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 22 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted here via the doubly-extremal 12-vertex, 29-edge witness G12."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, file blob SHA 21dac435e59557b26b4f8e5a4711f7512d057e97)
+      of the unproved target statement WrittenOnTheWallII.GraphConjecture22.conjecture22.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture22.conjecture22 in the exact formal-conjectures
+    formulation via the doubly-extremal 12-vertex, 29-edge simple graph G12 on Fin 12, proving
+    G12.Connected, exact pairwise geodesic distance G12.dist = d12, G12.ediam = 4, periphery
+    B12 = {0, 5, 6, 7, 8, 9, 10, 11} (|PB12| = 88, periphery sum = 176, avgB = 2, ceil(2 * avgB) = 4),
+    and total ordered distance sum = 266 (averageDistance = 133 / 66, ceil(2 * averageDistance) = 5 > 4).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture22.conjecture22"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent synthesized the doubly-extremal 12-vertex 29-edge witness G12, authored the
+        Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib imports (using
+        kernel-checked decide on finite Fin 12 helper lemmas and zero native_decide), and
+        verified Solution against Challenge across Lean default kernel, NanoDa, and con-ron (--verified).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically verified by Lean default kernel, nanoda_bin, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement token-for-token from upstream blob SHA
+    21dac435e59557b26b4f8e5a4711f7512d057e97, importing narrow Mathlib modules and inlining
+    the two FormalConjecturesForMathlib definitions (maxEccentricityVertices, averageDistance)
+    verbatim under namespace SimpleGraph.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with lake build, scripts/check-lean-sources.py, Dalga-20 8-gate preflight, and
+    sandboxed 3-kernel lake comparator (Lean default, nanoda, con-ron --verified).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture22"
+  statements:
+    - source: "Written on the Wall II Conjecture 22 (FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture22.conjecture22"
+      module: "Solution"
+      status: "proved"
+      note: "Statement token-identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.
